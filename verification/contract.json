@@ -1,0 +1,8 @@
+{
+  "scope": "PKCS#11 硬件密钥令牌状态机，管理会话打开、PIN 登录认证与私钥对象句柄查询，未登录或锁定状态下严格拒绝返回敏感私钥句柄。",
+  "domain": "覆盖会话打开、PIN 登录、私钥/公钥分类查询、锁定状态与缺失对象共 32 组样本。",
+  "mutant": [
+    "if obj.is_private && !tok.logged_in {",
+    "if obj.is_private && !tok.logged_in && false {"
+  ]
+}
