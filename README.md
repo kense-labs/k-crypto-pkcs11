@@ -1,6 +1,6 @@
 # k-crypto-pkcs11
 
-K0336 · 硬件密钥接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0336 · 硬件密钥接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 PKCS#11 硬件密钥令牌状态机，管理会话打开、PIN 登录认证与私钥对象句柄查询，未登录或锁定状态下严格拒绝返回敏感私钥句柄。
 
@@ -11,7 +11,7 @@ PKCS#11 硬件密钥令牌状态机，管理会话打开、PIN 登录认证与�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import crypto_pkcs11;`：
 
 ```sh
-k add kense-labs/k-crypto-pkcs11 --version "^0.1.0"
+k add kense-labs/k-crypto-pkcs11 --version "^0.1.1"
 k lock
 k audit
 ```
