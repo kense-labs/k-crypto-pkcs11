@@ -1,4 +1,4 @@
-namespace core;
+namespace crypto_pkcs11_core;
 
 import std;
 

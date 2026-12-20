@@ -1,7 +1,7 @@
 namespace crypto_pkcs11;
 
 import std;
-import .internal.core;
+import .internal.crypto_pkcs11_core;
 
 struct KeyObject {
     handle:     i64      = 0,
@@ -42,7 +42,7 @@ fn login(tok: HsmToken&, pin: const u8[:]) -> i64 {
     if !tok.session_open {
         return 1;
     }
-    if !core::ct_eq(tok.pin[..], pin) {
+    if !crypto_pkcs11_core::ct_eq(tok.pin[..], pin) {
         tok.logged_in = false;
         return 3;
     }
