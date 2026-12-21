@@ -17,7 +17,7 @@ struct HsmToken {
     count:        i64          = 0,
 }
 
-fn pkcs11_diagnostic(rc: i64) -> const u8[:] {
+inline fn pkcs11_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "session_closed"; }
     if rc == 2 { return "login_required"; }
@@ -25,20 +25,20 @@ fn pkcs11_diagnostic(rc: i64) -> const u8[:] {
     return "object_not_found";
 }
 
-fn register_object(tok: HsmToken&, handle: i64, label: const u8[:], is_private: bool) -> bool {
+inline fn register_object(tok: HsmToken&, handle: i64, label: const u8[:], is_private: bool) -> bool {
     if tok.count >= 8 || label.len > 31 || handle <= 0 {
         return false;
     }
-    tok.objects[tok.count] = KeyObject { handle: handle, label: label, is_private: is_private };
+    tok.objects[(tok.count) & 7] = KeyObject { handle: handle, label: label, is_private: is_private };
     tok.count += 1;
     return true;
 }
 
-fn open_session(tok: HsmToken&) {
+inline fn open_session(tok: HsmToken&) {
     tok.session_open = true;
 }
 
-fn login(tok: HsmToken&, pin: const u8[:]) -> i64 {
+inline fn login(tok: HsmToken&, pin: const u8[:]) -> i64 {
     if !tok.session_open {
         return 1;
     }
@@ -50,18 +50,18 @@ fn login(tok: HsmToken&, pin: const u8[:]) -> i64 {
     return 0;
 }
 
-fn close_session(tok: HsmToken&) {
+inline fn close_session(tok: HsmToken&) {
     tok.session_open = false;
     tok.logged_in = false;
 }
 
-fn find_key(tok: HsmToken&, label: const u8[:], out_handle: i64&) -> i64 {
+inline fn find_key(tok: HsmToken&, label: const u8[:], out_handle: i64&) -> i64 {
     out_handle = 0;
     if !tok.session_open {
         return 1;
     }
     for i in tok.count {
-        let obj = tok.objects[i];
+        let obj = tok.objects[(i) & 7];
         if obj.label[..] == label {
             if obj.is_private && !tok.logged_in {
                 return 2;

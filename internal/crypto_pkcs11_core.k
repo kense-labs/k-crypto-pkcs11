@@ -2,7 +2,7 @@ namespace crypto_pkcs11_core;
 
 import std;
 
-fn ct_eq(a: const u8[:], b: const u8[:]) -> bool {
+inline fn ct_eq(a: const u8[:], b: const u8[:]) -> bool {
     if a.len != b.len {
         return false;
     }
